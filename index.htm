@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#eef2fa"><title>Download DATAUSE</title><link rel="icon" href="icon.png">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eef2fa;color:#101832;font:16px/1.55 "Segoe UI",Arial,sans-serif}main{position:relative;min-height:100svh;overflow:hidden;isolation:isolate;background:radial-gradient(ellipse at 80% 44%,#d8e5ff,transparent 45%)}.wave{position:absolute;bottom:0;width:100%;height:28%;z-index:-1}header,.hero{width:min(1060px,88%);margin:auto}header{padding:32px 0;display:flex;align-items:center;gap:10px;font-size:21px;font-weight:750;letter-spacing:-1px}header img{border-radius:8px}.hero{display:grid;grid-template-columns:1.3fr 1fr;align-items:center;gap:6%;padding:4vh 0 11vh}h1{margin:0;font-size:clamp(54px,6.8vw,96px);line-height:.98;letter-spacing:-.065em}h1 span{color:#1755db}.intro{max-width:410px;font-size:19px;color:#4b5770;margin:25px 0 32px}button{display:inline-flex;align-items:center;gap:12px;background:#154dd1;color:white;border:0;border-radius:10px;padding:16px 23px;font:700 16px inherit;font-family:inherit;font-size:17px;font-weight:700;cursor:pointer}button:hover{background:#103ca5}button:focus-visible{outline:3px solid #152346;outline-offset:4px}.meta{margin:9px 0 25px;color:#535f77;font-size:14px}.future{display:flex;gap:20px;color:#25324e}.future span{display:flex;gap:7px;align-items:center;font-weight:650}.future small{font-weight:400;color:#505d78}.phone{justify-self:center;width:min(72%,265px);aspect-ratio:9/18.6;background:#030e29;border:5px solid #222d44;border-radius:39px;overflow:hidden;position:relative;transform:rotate(3deg);box-shadow:0 0 0 2px #a6aec0,14px 22px 35px #16294a35}.phone img{width:100%;height:100%;object-fit:cover}.phone:before{content:"";position:absolute;top:10px;left:48%;width:10px;height:10px;border-radius:50%;background:#06080d}.phone:after{content:"";position:absolute;bottom:8px;left:35%;width:30%;height:3px;border-radius:4px;background:#fff9}@media(max-width:650px){header{padding:20px 0}.hero{grid-template-columns:1fr;gap:35px;padding:24px 0 55px}.phone{width:168px;border-radius:26px}.intro{margin:17px 0 22px}.future{flex-wrap:wrap;gap:8px 18px}}
+</style></head><body><main><header><img src="icon.png" alt="" width="34" height="34">dataUSE</header><section class="hero"><div><h1>Download<br><span>DATAUSE</span></h1><p class="intro">Track mobile data and Wi-Fi usage, see which apps use the most, and keep an eye on your data plan.</p><button id="download"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Download Android APK</button><p class="meta" id="status" role="status">Android · 51.8 MB</p><div class="future"><span>Apple <small>Coming soon</small></span><span>PWA <small>Coming soon</small></span></div></div><div class="phone"><img src="monitor.webp" alt="DATAUSE Smart Data Usage Monitor launch screen"></div></section><svg class="wave" viewBox="0 0 1440 200" preserveAspectRatio="none" aria-hidden="true"><path fill="#f8faff" d="M0 35C210 150 330 0 565 80S870 160 1120 90s245-85 320-60v170H0z"/><path fill="#fff" d="M0 92c200 105 320-55 565 40s380 22 515-10 250-70 360-40v118H0z"/></svg></main>
+<script>
+const button=document.querySelector('#download'),statusLine=document.querySelector('#status');
+button.onclick=async()=>{
+ button.disabled=true;
+ statusLine.textContent='Preparing your APK…';
+ try{
+  const parts=await Promise.all([0,1,2].map(async i=>{
+   const response=await fetch('android-'+i+'.bin');
+   if(!response.ok)throw Error();
+   return response.arrayBuffer();
+  }));
+  const apk=new Blob(parts,{type:'application/vnd.android.package-archive'});
+  if(apk.size!==54302722)throw Error();
+  const url=URL.createObjectURL(apk),link=document.createElement('a');
+  link.href=url;link.download='DATAUSE.apk';document.body.append(link);link.click();link.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),60000);
+  statusLine.textContent='Download started · 51.8 MB';
+ }catch{statusLine.textContent='Download interrupted. Please try again.'}
+ finally{button.disabled=false}
+};
+</script></body></html>
